@@ -507,3 +507,22 @@ details[open] .faq-plus::after{transform:scaleY(0)}
 
 .m-br{display:none}
 @media (max-width:700px){.m-br{display:inline}}
+
+/* ---------- Sample work: video clips ---------- */
+.proof-grid{display:flex;flex-wrap:wrap;justify-content:center}
+.proof-grid .clip-tile{flex:0 1 calc((100% - 60px) / 3);width:calc((100% - 60px) / 3)}
+.clip-tile .clip-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  pointer-events:none;display:block;background:#17093b;
+}
+/* film strip and bottom label sit above the video */
+.clip-tile::after,.clip-tile .clip-bottom{z-index:2}
+.clip-tile video::-webkit-media-controls{display:none!important}
+.clip-tile video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+@media (max-width:860px){
+  .proof-grid .clip-tile{flex-basis:calc((100% - 30px) / 2);width:calc((100% - 30px) / 2)}
+}
+@media (max-width:700px){
+  .proof-grid .clip-tile{flex-basis:100%;width:100%}
+}
